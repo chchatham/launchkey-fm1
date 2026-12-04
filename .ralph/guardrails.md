@@ -244,3 +244,12 @@
 - instruction: do not build one. iOS has no Web MIDI, and the user decided to keep the Mac for flashing both devices.
   Stand-alone means playing without the Mac, not flashing without it.
 - added after: iteration 6
+
+### Sign: two public repositories; check what a commit carries before every push
+- trigger: `git add`, `git push`, opening a release, attaching files to an issue
+- instruction: this folder is github.com/chchatham/launchkey-fm1; the JIANT fork is github.com/chchatham/JIANT-launchkey
+  (remote `fork`, branch `launchkey-host-out`; never push to `origin`, which is Juan Jiant's). Before pushing run
+  `git ls-files | grep -iE '\.(syx|bin|elf|fwsc)$'` (must be empty) and `git grep -nI '/Users/'` (must be empty).
+  Keep the fork notice at the top of the fork's README / LICENSING.md / CONTRIBUTING.md, a copyright line in new fork
+  files, and GitHub Actions off on the fork. Release no firmware for either device without the user's say.
+- added after: iteration 7 (publication, 2026-12-03)

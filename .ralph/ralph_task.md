@@ -68,6 +68,10 @@ for development (flashing firmware, monitoring MIDI during verification).
 3. [x] Direct link works (user, 2026-12-03): AuviPal 2-in-1 micro-USB OTG + power adapter between FM-1 and Launchkey. "Worked like a charm"
 5. [x] Flashing without the Mac: decided NOT to build (user, 2026-12-03). The MacBook stays the way to flash both devices
 
+### Published (2026-12-03)
+1. [x] https://github.com/chchatham/launchkey-fm1 (this project, AGPL-3.0) and https://github.com/chchatham/JIANT-launchkey
+   (the JIANT fork, GPL-3.0-only), both public, with credits to JIANT, Felucca and Novation; no Novation material
+
 ### Final: Standalone Test (needs the user and the AuviPal power-injecting OTG adapter)
 1. [x] Everything verifiable from the Mac passes (tunnel runs, simulation tests, JIANT's own tests)
 2. [x] FM-1 hosts the Launchkey directly (AuviPal adapter; user-confirmed 2026-12-03)

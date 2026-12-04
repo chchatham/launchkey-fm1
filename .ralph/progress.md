@@ -797,3 +797,19 @@ Done this session (details in the sections above):
 State: Launchkey HY6; FM-1 fork 9d86d80, USB row HOST; tunnel service installed (resumed at last check).
 NEXT: ask what the user saw on the direct link (hands-on-test G 3-4); hands-on test parts A-F, H; then pressure
 thresholds, next EXPAND batch, FM-1 CPU load. Unanswered: did PANEL A/B fix the white FM-1 background.
+
+## PUBLISHED ON GITHUB (2026-12-03, user request)
+- **https://github.com/chchatham/launchkey-fm1** (public, AGPL-3.0 as Neptune; this folder; remote `github`, branch main).
+  Not in it: `firmware/`, `*.syx`, `*.bin`, `external/`, `.venv`, the two .ralph logs (see `.gitignore`).
+- **https://github.com/chchatham/JIANT-launchkey** (public, a GitHub fork of juanjiant-bit/JIANT, GPL-3.0-only; branch
+  `launchkey-host-out` is its default; remote `fork` in `external/JIANT-v10.8.73`). Fork commit b33b217 adds the fork
+  notice (README, LICENSING.md, CONTRIBUTING.md) and copyright lines; comments and documents only. Issues on, wiki off,
+  GitHub Actions OFF (upstream's 8 workflows would otherwise run there). No firmware packages released.
+- THE FM-1 STILL RUNS 9d86d80; b33b217 differs only in comments and was built (passes) but not installed.
+- Before publishing: absolute home paths removed from tools; Neptune checkout found through NEPTUNE_DIR or a sibling
+  folder (`NeptuneSoftSynth` or `neptune-groovebox`); camera photos cropped to the device; manual corrected (OTG
+  adapter instead of a powered hub, HOST fall-back, install section) and reprinted; README with credits and disclaimers.
+- Verified: HY6 rebuilt with the edited scripts = the installed build byte for byte; NPF built from the PUBLIC Neptune
+  repo + stock 1563 = the local NPF byte for byte; fork builds, its three lk host tests pass.
+- Not done (user's call): telling JIANT's author about the fork (his CONTRIBUTING.md invites it); a release with a
+  built .fwsc; first-flash-from-stock instructions for the hybrid (never tried).
