@@ -1,0 +1,26 @@
+# Novation's firmware and anything built from it: proprietary, never commit
+firmware/
+*.syx
+*.bin
+tools/fwspace/stock.*
+tools/fwspace/reach.pkl
+
+# Local checkouts and build environments (the JIANT fork has its own repository, the JieLi SDK and
+# toolchain are downloaded, FM-1 firmware packages are build products)
+external/
+*.fwsc
+
+# Build products
+*.o
+*.elf
+__pycache__/
+tools/tunnel/fm1audio
+
+# Local state
+.venv/
+.DS_Store
+tools/tunnel/PAUSE
+*.wav
+.ralph/activity.log
+.ralph/errors.log
+.claude/settings.local.json

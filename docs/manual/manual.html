@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchkey Mini MK4 with the FM-1 (JIANT) - manual</title>
+<style>
+  @page { size: letter; margin: 18mm 17mm; }
+  :root { --ink: #16181d; --dim: #5b6270; --rule: #d5d9e0; --chord: #b85400; --drum: #005fb8; --box: #f4f6f9; }
+  html { font: 10.5pt/1.5 "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); }
+  body { max-width: 178mm; margin: 0 auto; padding: 8mm 4mm; }
+  h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 2mm; }
+  h2 { font-size: 14pt; margin: 9mm 0 2mm; padding-top: 3mm; border-top: 1.5px solid var(--ink); break-after: avoid; }
+  h3 { font-size: 11pt; margin: 5mm 0 1mm; break-after: avoid; }
+  p, li { margin: 0 0 2mm; }
+  ul, ol { padding-left: 5mm; margin: 0 0 2mm; }
+  .sub { color: var(--dim); font-size: 11pt; margin-bottom: 6mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 1.4mm 2mm; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+  code, kbd { font: 9.5pt "SF Mono", Menlo, Consolas, monospace; background: var(--box); padding: 0 1mm; border-radius: 2px; }
+  .note { background: var(--box); border-left: 3px solid var(--ink); padding: 2.5mm 3.5mm; margin: 3mm 0; break-inside: avoid; }
+  .warn { border-left-color: #c22; }
+  .chord { color: var(--chord); font-weight: 600; }
+  .drum { color: var(--drum); font-weight: 600; }
+  figure { margin: 3mm 0 4mm; break-inside: avoid; }
+  figure img { max-width: 100%; display: block; border: 1px solid var(--rule); }
+  figcaption { color: var(--dim); font-size: 9pt; margin-top: 1mm; }
+  .two { display: flex; gap: 4mm; } .two figure { flex: 1; min-width: 0; }
+  .toc { columns: 2; font-size: 10pt; } .toc li { list-style: none; margin: 0 0 1mm; }
+  .status td:first-child { white-space: nowrap; font-weight: 600; }
+  @media screen and (max-width: 700px) { .two { flex-direction: column; } .toc { columns: 1; } }
+</style>
+</head>
+<body>
+
+<h1>Launchkey Mini MK4 with the FM-1</h1>
+<p class="sub">A manual for playing the M-Vave FM-1 (JIANT firmware, Launchkey fork) from a Novation Launchkey Mini 25 MK4.
+Covers fork version <code>V10.8.73-LK</code> and Launchkey build <code>HY6</code>; written 29 November 2026, revised 3 December 2026.</p>
+<p class="sub">JIANT FM is by Juan Ignacio Antonucci (Juan Jiant), on Felucca by Leo Kuroshita (Hügelton Instruments).
+This is an independent project: not affiliated with or endorsed by them, by M-VAVE or by Novation. Custom firmware on
+both devices: at your own risk.</p>
+
+<div class="note warn">
+<strong>What is and is not proven.</strong> Everything in this manual has run on the real FM-1 and Launchkey with the Mac
+relaying between them ("the tunnel", section 9). The direct link from Launchkey to FM-1, with no computer, works
+through a power-injecting OTG adapter (section 2), but has had far less testing than the tunnel, and the feel of the
+pads has been measured with simulated presses, not hands. Section 10 lists what to expect to adjust.
+</div>
+
+<ul class="toc">
+  <li>1. The idea</li><li>2. Connecting</li><li>3. The screen and the eight knobs</li><li>4. The views</li>
+  <li>5. Pads on a drum track</li><li>6. Pads on a synth track: chords</li><li>7. Keys, strips, Play</li>
+  <li>8. The overlay</li><li>9. The tunnel (Mac in the middle)</li><li>10. Status and known limits</li>
+  <li>11. Installing, going back, recovery</li><li>12. Quick reference</li>
+</ul>
+
+<h2>1. The idea</h2>
+<p>The FM-1 has four knobs, a small keyboard and one screen. The Launchkey adds eight knobs, sixteen pressure-sensitive
+pads, 25 full keys, two touch strips and a second screen. The FM-1 itself runs the show: it is the Launchkey's host,
+draws the Launchkey's screen, and decides what every knob and pad does. No computer is involved when you play.</p>
+<p>The rule throughout: the Launchkey <strong>adds</strong> to the FM-1, it does not repeat it. It shows eight values
+where the FM-1 shows four, shows things side by side that the FM-1 shows one at a time, and gives the pads jobs the
+FM-1's own keys cannot do.</p>
+<p>The Launchkey follows the FM-1. Select a track on the FM-1 and the Launchkey's screen, knobs and pads change to that
+track at once.</p>
+
+<h2>2. Connecting</h2>
+<h3>Direct (the goal)</h3>
+<ol>
+  <li>The FM-1 does not power its USB port, and it does no USB-C negotiation. What worked: a passive
+      <strong>power-injecting OTG adapter</strong> (an AuviPal 2-in-1 micro-USB OTG + power adapter, the kind sold for
+      streaming sticks) with a micro-USB-to-USB-C adapter into the FM-1, the Launchkey on the adapter's USB-A socket and
+      a 5 V charger on its micro-USB socket. What did <em>not</em> work: a laptop-style USB-C hub (a UGREEN 5-in-1); it
+      never showed itself to the FM-1. Other powered hubs are untested.</li>
+  <li>On the FM-1: <kbd>MENU › SYSTEM › USB › HOST</kbd>. The FM-1 says <em>USB MIDI KEYBOARD READY</em> and the
+      Launchkey's screen lights up with the selected track.</li>
+  <li>The FM-1 remembers HOST. Next time, switch both on and play.</li>
+</ol>
+<div class="note">
+HOST never locks a computer out. With HOST set and nothing answering as a keyboard, the port turns into a USB device
+again by itself within about ten seconds, and stays one for as long as a computer talks to it: the installer, the
+editor and the tunnel all work with HOST left on. By hand, you can also turn HOST off in the menu, or hold
+<kbd>OCT−</kbd> while switching the FM-1 on.
+</div>
+<h3>Through the Mac (automatic)</h3>
+<p>Plug both into the Mac. A background service notices, joins them ("tunnel mode", section 9) and plays the FM-1's
+sound through whatever output the Mac has selected. Unplug either and it stops. Everything behaves as it will with
+the direct cable.</p>
+<h3>The old way: a MIDI cable</h3>
+<p>The Launchkey's MIDI out into the FM-1's MIDI in still works with no adapter: keys and pads play, and the Launchkey's own
+firmware offers three fixed banks of knob assignments. The FM-1 cannot talk back over that cable, so there are no
+FM-1-drawn screens, no chord pads and no per-sound pressure.</p>
+
+<h2>3. The screen and the eight knobs</h2>
+<figure><img src="../mockups/launchkey-screens-from-fm1-tunnel.png" alt="Launchkey screens drawn by the FM-1">
+<figcaption>Launchkey screens as the FM-1 drew them during testing. Top four: knob views. Bottom four: the pad view
+while a chord is being stored and after the scale chords were restored.</figcaption></figure>
+<p>The top line shows the track and its engine on the left and the name of the view on the right. Below it are two rows
+of four cells. <strong>Each cell sits under the knob that turns it</strong>: knobs 1–4 are the top row, knobs 5–8 the
+bottom row. A cell shows a short name (five letters at most), the value, and a bar. The cell you just turned is drawn
+inverted for a moment.</p>
+<p>A knob edits its value exactly as the FM-1's own knob would, including recording into automation when the FM-1 is
+recording. The FM-1 does not need to be showing the same page.</p>
+
+<h2>4. The views</h2>
+<p>The two small buttons to the right of the knobs step through the views.</p>
+<table>
+<tr><th>View</th><th>Knobs 1–4</th><th>Knobs 5–8</th></tr>
+<tr><td>ENGINE</td><td>The engine's first four values</td><td>Its next four; on engines with only four, the engine's extra page or its filter</td></tr>
+<tr><td>ENV+FILTER</td><td>Attack, decay, sustain, release</td><td>Filter type, cutoff, resonance, stereo image</td></tr>
+<tr><td>SENDS+PLAY</td><td>Chorus, delay, reverb, distortion sends</td><td>Voice mode, glide, detune / unison, velocity</td></tr>
+<tr><td>LFO</td><td>Rate, wave, mode, fade</td><td>LFO to pitch, filter, shape, amplitude</td></tr>
+<tr><td>MOD+MACROS</td><td>Matrix slot, its source, destination, amount</td><td>Macro, its destination, amount, destination set</td></tr>
+<tr><td>FM LEVELS</td><td colspan="2">Knobs 1–6: the level of operators 1–6. Knob 7: algorithm. Knob 8: feedback. FM tracks only.</td></tr>
+<tr><td>FM RATIOS</td><td colspan="2">Knobs 1–6: the coarse frequency of operators 1–6. Knobs 7, 8 as above. FM tracks only.</td></tr>
+<tr><td>PADS</td><td colspan="2">What every pad plays (sections 5 and 6). Knob 1: pressure mode. Knob 8: restore the scale chords.</td></tr>
+<tr><td>EXPAND</td><td colspan="2">Sounds the FM-1 alone cannot make: see below. Only on drum, FM and ANALOG tracks.</td></tr>
+</table>
+<h3>The EXPAND view: values the engines had built in</h3>
+<p>JIANT's engines contain numbers that were fixed when they were written. This view puts some of them on knobs. At 0
+every one is exactly as JIANT built it; the FM-1 has no control for any of them.</p>
+<table>
+<tr><th>Track</th><th>Knob</th><th>Name</th><th>What it frees</th><th>Measured on the FM-1 (0 → 127)</th></tr>
+<tr><td rowspan="4">Drum kit</td><td>1</td><td><code>FMRAT</code></td><td>The FM modulator's ratio, ×1 to ×5 above its wave's own. Tuned, then metallic, then noisy. Only on sounds with an FM wave</td><td>Tom's main partial 290 Hz → 910 Hz</td></tr>
+<tr><td>2</td><td><code>SWEEP</code></td><td>The pitch sweep's time, which was welded to the decay: ×1 to ×17. Laser zaps, long dives</td><td>Kick still at 180 Hz where it had reached 55 Hz</td></tr>
+<tr><td>3</td><td><code>DRIVE</code></td><td>Drive was on or off per sound. Now an amount: driven sounds from ×3 to ×35, the others driven in gradually</td><td>Kick 2.4× louder, ring 235 → 480 ms</td></tr>
+<tr><td>4</td><td><code>NOISQ</code></td><td>The noise filter's resonance, which was fixed: up to ten times sharper. Ringing, whistling snares and hats</td><td>Snare twice as loud, pitched lower</td></tr>
+<tr><td>FM</td><td>1</td><td><code>MODDT</code></td><td>Detunes every modulator together, up to an octave. In between, no whole ratios: bells, gongs, beating</td><td>Audible but modest on the test patch; depends on the patch's modulation depth</td></tr>
+<tr><td>ANALOG</td><td>1</td><td><code>DRIVE</code></td><td>The engine's drive, which JIANT keeps off its own panel</td><td>Not measured</td></tr>
+</table>
+<p>The drum values belong to the kit and the FM value to its track. They are kept across power-off with the stored
+chords, shared by all projects (not saved inside a project), and they apply whether or not the Launchkey is connected.</p>
+<p>The two FM views are the clearest case of adding to the FM-1: on the FM-1 you choose an operator and then edit it;
+here all six are under your fingers while the sound plays. Editing an operator makes the preset the track's own patch,
+as it does on the FM-1.</p>
+
+<h2>5. Pads on a drum track</h2>
+<p>When the selected track is a drum kit, the pads are its eight sounds, lit one colour per sound.</p>
+<div class="two">
+<figure><img src="../mockups/camera-launchkey-drum-pads.jpg" alt="Drum pad lights"><figcaption>Drum track: a colour per sound.</figcaption></figure>
+<figure><img src="../mockups/camera-launchkey-chord-pads.jpg" alt="Chord pad lights"><figcaption>Synth track: a colour per row.</figcaption></figure>
+</div>
+<ul>
+  <li><strong>Bottom row:</strong> kick, snare, clap, closed hat, open hat, tom, rim, bell.</li>
+  <li><strong>Top row:</strong> the same eight as the kit's "effect hit" variants (longer, noisier, harder). If the kit's
+      key map is CLASSIC the top row repeats the bottom row.</li>
+</ul>
+<h3 class="drum">Pressing into a pad after the hit</h3>
+<table>
+<tr><th>Pad</th><th>Pressing in</th><th>Measured on the FM-1</th></tr>
+<tr><td>Kick</td><td>Drive: the hit is pushed into a soft clip</td><td>Body about 50 % louder and denser</td></tr>
+<tr><td>Snare, clap</td><td>A roll in 32nd notes, each hit as loud as you press. Starts after about 0.2 s of holding; ease off and it rests</td><td>First repeat at 180 ms, then every 62 ms at 120 BPM</td></tr>
+<tr><td>Closed hat</td><td>Hold and press: the open hat sounds, as loud as you press. Ease off or let go: it is choked</td><td>15 ms tick becomes a 340 ms ring</td></tr>
+<tr><td>Open hat</td><td>Shortens the ring; held and pressed firmly it is choked, like a hand on the cymbal</td><td>210 ms falls to 80 ms</td></tr>
+<tr><td>Tom</td><td>Pitch dives, up to an octave</td><td>About 260 Hz falls to 127 Hz</td></tr>
+<tr><td>Rim</td><td>Brighter</td><td>Not measured</td></tr>
+<tr><td>Bell</td><td>Morphs toward the sound's second patch</td><td>Not measured</td></tr>
+</table>
+<p>A light touch does nothing: there is a dead zone so the pressure of an ordinary hit is ignored. The table shows the
+starting assignments; Func + a pad changes what pressing does for that sound (section 7).</p>
+<p>Pad pressure also feeds the track's "aftertouch" modulation source (the hardest held pad wins), so you can route it
+anywhere in the MOD+MACROS view. A drum track has no default route for it.</p>
+
+<h2>6. Pads on a synth track: chords</h2>
+<p>On any track that is not a drum kit, each pad is a chord. The PADS view names all sixteen in their positions.</p>
+<h3 class="chord">What the pads hold</h3>
+<ul>
+  <li><strong>Bottom row:</strong> the triads of the track's scale, degrees 1 to 7, then degree 1 an octave up.</li>
+  <li><strong>Top row:</strong> the same degrees as seventh chords, each above its triad.</li>
+  <li>They follow the track's <kbd>SCALE</kbd> and <kbd>ROOT</kbd> (set on the FM-1). A chromatic scale is treated as major.</li>
+</ul>
+<h3 class="chord">How you hit decides how it plays</h3>
+<ul>
+  <li>A hard hit plays the notes together.</li>
+  <li>A softer hit spreads them, up to about 0.3 s at the softest. Measured: within 3 ms of the design.</li>
+  <li>The bottom row strums low to high, the top row high to low.</li>
+</ul>
+<h3 class="chord">Storing your own chord on a pad</h3>
+<ol>
+  <li>Hold two or more keys.</li>
+  <li>Press a pad and keep it down for one second. The screen says <code>HOLD: STORING</code>, then <code>STORED</code>.</li>
+</ol>
+<p>That pad now plays exactly those notes on that track, and its light changes colour. A pad held with fewer than two
+keys down only plays; nothing is stored. Stored chords are kept when the FM-1 is switched off, one set per track,
+shared by all projects.</p>
+<p>To put the scale chords back on all of a track's pads: in the PADS view, turn knob 8 eight clicks to the right. The
+screen says <code>SCALE CHORDS BACK</code>.</p>
+<h3 class="chord">Pressing into a held chord</h3>
+<p>Knob 1 in the PADS view chooses, per track:</p>
+<table>
+<tr><th>Mode</th><th>Pressing in</th></tr>
+<tr><td>TONE (default)</td><td>Drives the track's aftertouch: whatever the modulation matrix routes it to. New synth sounds route it to filter cutoff</td></tr>
+<tr><td>RESTRUM</td><td>Ease off, then press in again: the chord is struck again, as hard as you press</td></tr>
+<tr><td>RHYTHM</td><td>While pressed, the pad alternates the bass note and the rest of the chord in 8th notes at the song's tempo</td></tr>
+</table>
+<h3>Reading the chord names</h3>
+<p>The screen's font has capitals only, so minor is written with a minus sign, as on a jazz chart.</p>
+<table>
+<tr><th>Shown</th><th>Means</th><th>Shown</th><th>Means</th></tr>
+<tr><td><code>C</code></td><td>C major</td><td><code>C -</code></td><td>C minor</td></tr>
+<tr><td><code>C 7</code></td><td>dominant seventh</td><td><code>C M7</code></td><td>major seventh</td></tr>
+<tr><td><code>C -7</code></td><td>minor seventh</td><td><code>C O</code></td><td>diminished</td></tr>
+<tr><td><code>C H7</code></td><td>half-diminished</td><td><code>C +</code></td><td>augmented</td></tr>
+<tr><td><code>C S2</code>, <code>C S4</code></td><td>suspended</td><td><code>C *</code></td><td>a stored set that is not a common chord</td></tr>
+</table>
+
+<h2>7. Keys, strips and buttons</h2>
+<ul>
+  <li><strong>Keys</strong> play the track selected on the FM-1 (with the FM-1's MIDI routing at its default, CH1-6). The
+      channel changes only when no key is down, so held notes never hang.</li>
+  <li><strong>Octave buttons</strong> shift the Launchkey's keys, as always.</li>
+  <li><strong>Pitch and mod strips</strong> arrive as pitch bend and mod wheel on the selected track.</li>
+</ul>
+<table>
+<tr><th>Button</th><th>Alone</th><th>With Shift held</th></tr>
+<tr><td>Up / Down (left of the pads)</td><td>Next / previous track, wrapping round</td><td>Next / previous preset on the selected track</td></tr>
+<tr><td>Small buttons right of the knobs</td><td>Next / previous view</td><td>First / last view</td></tr>
+<tr><td>Play</td><td>Start / stop the FM-1</td><td>Restart from the top</td></tr>
+<tr><td>Record</td><td>The FM-1's REC on the selected track</td><td></td></tr>
+<tr><td><kbd>&gt;</kbd> (right of the top pads)</td><td>Jump to the PADS view; again to go back</td><td></td></tr>
+<tr><td>Settings</td><td>Jump to the EXPAND view; again to go back</td><td></td></tr>
+<tr><td>Arp</td><td>The track's arpeggiator on (as it was last) / off</td><td></td></tr>
+<tr><td>Scale</td><td>The track's next scale; the chord pads follow</td><td>The track's next root</td></tr>
+</table>
+<h3>Shift and Func with a knob</h3>
+<ul>
+  <li><strong>Shift held:</strong> fine. One step for every four clicks of the knob.</li>
+  <li><strong>Func held:</strong> coarse. Each click jumps to the next of 0, 25, 50, 75, 100 % or the value's default.</li>
+</ul>
+<h3>Shift and Func with a pad</h3>
+<ul>
+  <li><strong>Shift + pad, drum track:</strong> mute that sound; again to bring it back. The PADS view shows <code>MU</code>.</li>
+  <li><strong>Shift + pad, synth track:</strong> clear that pad's stored chord; its scale chord returns.</li>
+  <li><strong>Func + pad, drum track:</strong> change what pressing into that sound does. Each press steps through
+      OFF, DRIVE, ROLL, OPEN, CLOSE, DIVE, TONE, MORPH. The PADS view shows the choice under each sound
+      (<code>DR RL OP CL DV TN MO</code>, <code>--</code> for off). Kept across power-off.</li>
+</ul>
+<p>A pad pressed with Shift or Func held does not sound.</p>
+
+<h2>8. The overlay</h2>
+<p>A printable overlay labels the panel for FM-1 use. It is a second overlay: swap it with the Neptune Groovebox one
+when you change instruments. Files are in <code>docs/overlay/</code>; print landscape at 100 % and check the ruler on
+the sheet before cutting.</p>
+<ul>
+  <li><span style="background:#000;color:#FFE600;padding:0 1mm">Yellow</span>: always true.</li>
+  <li><span class="chord">Orange, diamond</span>: a synth track is selected; the pads are chords. The number is the scale degree.</li>
+  <li><span class="drum">Blue, ring</span>: a drum track is selected, and what pressing into that pad does.</li>
+</ul>
+
+<h2>9. The tunnel (Mac in the middle)</h2>
+<p>A small service on the Mac checks every second or two whether the FM-1 and the Launchkey are both plugged in. When
+they are, it relays everything between them and plays the FM-1's USB audio through the Mac's current output device,
+following it if you plug in headphones or choose a Bluetooth speaker. The FM-1 is silent on the Mac whenever the
+tunnel is off.</p>
+<ul>
+  <li>It stands aside while the Neptune Groovebox app is running, which needs the Launchkey itself.</li>
+  <li>The first time, macOS may ask whether Python may use the microphone: the FM-1's audio counts as one. Allow it.</li>
+  <li><code>tools/tunnel/tunnel.sh status</code> shows whether it is on; <code>pause</code> and <code>resume</code> stop
+      and restart it (pause before installing firmware); <code>uninstall</code> removes it.</li>
+</ul>
+<p>The tunnel exercises everything except the USB host link itself. Scripted checks that use the Launchkey's simulated
+input and need no hands: <code>lk_tunnel.py --test | --chords | --pressure | --expand DIR</code> (pause the service
+first).</p>
+
+<h2>10. Status and known limits</h2>
+<table class="status">
+<tr><th>Area</th><th>State</th></tr>
+<tr><td>Screens, knobs, views</td><td>Working on the real hardware through the tunnel</td></tr>
+<tr><td>Drum pads and pressure</td><td>Working; kick, snare, hats and tom measured on the FM-1's audio. Rim and bell not measured</td></tr>
+<tr><td>Chord pads</td><td>Working; strum timing, storing, restoring, RESTRUM and RHYTHM measured</td></tr>
+<tr><td>Direct USB link</td><td>Working with the power-injecting OTG adapter of section 2 (one setup, one user). Screens, lights and pads on the direct link have not been checked one by one</td></tr>
+<tr><td>HOST remembered</td><td>Working: the FM-1 came up as a host after a restart. The fall-back to a USB device on a computer was measured (back after 7 s)</td></tr>
+<tr><td>Feel</td><td>The dead zone, the hat thresholds and the hold times were tuned to simulated presses, which report full pressure the instant a pad is down. Expect to adjust them</td></tr>
+<tr><td>Audio load</td><td>No figure yet. Run the FM-1's CPU test once; if it crackles more than before, hold REC at power-on (one core) and report it</td></tr>
+<tr><td>EXPAND view</td><td>Drum drive, sweep, noise resonance and FM ratio measured on the FM-1 and back to stock at 0. FM detune small on the test patch. ANALOG drive not measured</td></tr>
+<tr><td>Buttons</td><td>Up / Down, &gt; and Scale tried on the hardware; the rest (Record, Arp, Shift / Func with knobs and pads) only in simulation</td></tr>
+<tr><td>Audio through the Mac</td><td>Heard from the Mac's speakers when started by hand. Its delay is unmeasured; a lower-delay version is not working yet</td></tr>
+<tr><td>Bluetooth</td><td>Removed from this build to make room. The menu entry reports a failed start</td></tr>
+<tr><td>Rolls and RHYTHM</td><td>Count from the moment you press; they are not locked to the sequencer's grid</td></tr>
+<tr><td>Pressure</td><td>Per track, not per note: the hardest held pad wins</td></tr>
+</table>
+
+<h2>11. Installing, going back, recovery</h2>
+<p>Nothing is offered ready-made: both firmwares are built from source, and the Launchkey's is built from Novation's
+own update file, which you download from Novation. The steps are in the two repositories' READMEs:</p>
+<ul>
+  <li><strong>FM-1:</strong> the Launchkey fork of JIANT, <code>github.com/chchatham/JIANT-launchkey</code>. Build it
+      as JIANT is built (its BUILDING.md), then install the package with the FM-1 as a USB device on the computer:
+      <code>python tools/fm1_install.py build/felucca.fwsc --yes</code>.</li>
+  <li><strong>Go back to plain JIANT:</strong> JIANT's own web installer (see JIANT's README). Projects and settings
+      are not touched either way, but back up first.</li>
+  <li><strong>If the FM-1 will not start:</strong> after two failed starts it enters the chip's update mode by itself
+      (the computer sees <em>WL80UBOOT</em>) and the installer can write it again. To force that from a running FM-1,
+      hold <kbd>OCT−</kbd> + <kbd>OCT+</kbd> for five seconds.</li>
+  <li><strong>Launchkey:</strong> its hybrid firmware (tag <code>HY6</code>), built by
+      <code>github.com/chchatham/launchkey-fm1</code> on top of the Neptune Groovebox build. It serves both the Neptune
+      Groovebox and the FM-1. Going back: install Novation's own firmware with Novation's updater. Read the firmware
+      rules in <code>docs/</code> first: a bad Launchkey build may only be recoverable through its hardware bootloader.</li>
+</ul>
+
+<h2>12. Quick reference</h2>
+<table>
+<tr><th>Do this</th><th>To get this</th></tr>
+<tr><td>Select a track on the FM-1</td><td>Launchkey screen, knobs and pads switch to it</td></tr>
+<tr><td>Small buttons right of the knobs</td><td>Next / previous view</td></tr>
+<tr><td>Turn a knob</td><td>Edit the cell under it</td></tr>
+<tr><td>Hit a pad hard / soft (synth track)</td><td>Chord together / strummed</td></tr>
+<tr><td>Hold 2+ keys, hold a pad 1 s</td><td>Store those keys on that pad</td></tr>
+<tr><td>PADS view, knob 1</td><td>Pressure mode: TONE, RESTRUM, RHYTHM</td></tr>
+<tr><td>PADS view, knob 8 right ×8</td><td>Scale chords back on every pad</td></tr>
+<tr><td>Hold and press snare or clap</td><td>Roll, as loud as you press</td></tr>
+<tr><td>Hold and press closed hat</td><td>Open hat; ease off to choke</td></tr>
+<tr><td>Up / Down beside the pads</td><td>Next / previous track</td></tr>
+<tr><td>Play / Record</td><td>Start-stop / record arm on the FM-1</td></tr>
+<tr><td>Hold Shift / Func, turn a knob</td><td>Fine / coarse</td></tr>
+<tr><td>Shift + pad</td><td>Mute a drum sound / clear a stored chord</td></tr>
+<tr><td>Func + pad (drum track)</td><td>Choose what pressing does</td></tr>
+<tr><td>&gt; / Settings</td><td>Jump to the PADS / EXPAND view and back</td></tr>
+<tr><td>OCT− held at FM-1 power-on</td><td>Start as a USB device (HOST off for this session)</td></tr>
+</table>
+
+</body>
+</html>
